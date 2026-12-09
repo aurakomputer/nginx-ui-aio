@@ -14,6 +14,7 @@ declare global {
         antdvNext: Record<string, any>;
         antdvIcons: Record<string, any>;
         icons?: Record<string, any>;
+        vueRouter: Record<string, any>;
       };
     };
   }

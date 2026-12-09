@@ -5,7 +5,8 @@
   "api_version": 1,
   "server": {
     "executables": {
-      "linux-amd64": "dist/linux-amd64/filemanager"
+      "linux-amd64": "dist/server/main.js",
+      "linux-arm64": "dist/server/main.js"
     },
     "lifecycle": "on_demand",
     "idle_timeout_seconds": 300

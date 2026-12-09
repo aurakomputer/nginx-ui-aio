@@ -72,7 +72,7 @@ if [[ -f package.json ]]; then
   bun install --frozen-lockfile || bun install
 fi
 
-bun build server/main.ts --target=bun --outfile dist/server/main.js
+bun build server/main.ts --production --target=bun --outfile dist/server/main.js
 chmod +x dist/server/main.js
 
 echo "==> Building Vue 3 browser bundle..."
