@@ -103,7 +103,7 @@
       :loading="loading"
       class="fm-table"
     >
-      <template #bodyCell="{ column, record }">
+      <template #bodyCell="{ column, record }: { column: { key: string }; record: FileEntry }">
         <template v-if="column.key === 'name'">
           <span
             :class="['fm-entry', record.is_dir ? 'fm-folder' : 'fm-file']"
@@ -283,7 +283,7 @@
 
 <script setup lang="ts">
 import { EditorView, basicSetup } from "codemirror";
-import { EditorState } from "@codemirror/state";
+import { EditorState, type Extension } from "@codemirror/state";
 import { keymap } from "@codemirror/view";
 import { javascript } from "@codemirror/lang-javascript";
 import { json } from "@codemirror/lang-json";
@@ -408,7 +408,7 @@ const previewTitle = ref("");
 const previewType = ref<"image" | "pdf">("image");
 const previewBlobUrl = ref("");
 
-// Copy / Move Clipboard State (supports single & bulk)
+// Copy / Move Clipboard State
 const clipboard = ref<{
   mode: "copy" | "move";
   items: { sourcePath: string; name: string }[];
@@ -432,8 +432,8 @@ const columns = computed(() => [
 
 const rowSelection = computed(() => ({
   selectedRowKeys: selectedRowKeys.value,
-  onChange: (keys: string[]) => {
-    selectedRowKeys.value = keys;
+  onChange: (keys: (string | number)[]) => {
+    selectedRowKeys.value = keys.map(String);
   },
 }));
 
@@ -456,6 +456,14 @@ const pathSegments = computed(() => {
   }));
 });
 
+function unwrap<T>(res: unknown): T {
+  const obj = res as { data?: T } | null;
+  if (obj && typeof obj === "object" && "data" in obj && obj.data !== undefined) {
+    return obj.data;
+  }
+  return res as T;
+}
+
 function getRecordPath(record: FileEntry): string {
   return record.path || joinPath(currentPath.value, record.name);
 }
@@ -471,7 +479,7 @@ function isPreviewableMedia(filename: string): boolean {
 }
 
 function getActionMenuItems(record: FileEntry) {
-  const items: any[] = [];
+  const items: Record<string, unknown>[] = [];
 
   if (!record.is_dir) {
     items.push({
@@ -506,7 +514,7 @@ function getActionMenuItems(record: FileEntry) {
       disabled: !allowedEdit.value,
     },
     {
-      type: "divider" as const,
+      type: "divider",
     },
     {
       key: "rename",
@@ -529,7 +537,7 @@ function getActionMenuItems(record: FileEntry) {
       disabled: !allowedEdit.value,
     },
     {
-      type: "divider" as const,
+      type: "divider",
     },
     {
       key: "delete",
@@ -589,8 +597,9 @@ function formatBytes(bytes: number): string {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
 }
 
-function getErrorMsg(err: any): string {
-  return err?.response?.data?.error || err?.message || $t("An unexpected error occurred");
+function getErrorMsg(err: unknown): string {
+  const e = err as { response?: { data?: { error?: string } }; message?: string };
+  return e?.response?.data?.error || e?.message || $t("An unexpected error occurred");
 }
 
 async function loadFiles() {
@@ -599,9 +608,10 @@ async function loadFiles() {
   isRecursiveMode.value = false;
   selectedRowKeys.value = [];
   try {
-    const res = await http.get<FileListResponse>(`${API_BASE}/list`, {
+    const raw = await http.get<FileListResponse>(`${API_BASE}/list`, {
       params: { path: currentPath.value },
     });
+    const res = unwrap<FileListResponse>(raw);
 
     files.value = res.items ?? [];
     if (typeof res.allowed_edit === "boolean") {
@@ -635,9 +645,10 @@ async function handleSearchSubmit() {
   isRecursiveMode.value = true;
   selectedRowKeys.value = [];
   try {
-    const res = await http.get<{ items: FileEntry[] }>(`${API_BASE}/search`, {
+    const raw = await http.get<{ items: FileEntry[] }>(`${API_BASE}/search`, {
       params: { path: currentPath.value, q },
     });
+    const res = unwrap<{ items: FileEntry[] }>(raw);
     files.value = res.items ?? [];
   } catch (err) {
     message?.error(getErrorMsg(err));
@@ -686,7 +697,7 @@ async function submitCreate() {
 }
 
 // 2. EDIT FILE WITH CODEMIRROR
-function detectLanguageExtension(filename: string) {
+function detectLanguageExtension(filename: string): Extension {
   const ext = filename.split(".").pop()?.toLowerCase();
   switch (ext) {
     case "js":
@@ -728,14 +739,18 @@ function detectLanguageExtension(filename: string) {
 async function openEditor(record: FileEntry) {
   const fullPath = getRecordPath(record);
   try {
-    const res = await http.get<{ content: string }>(`${API_BASE}/read`, {
+    const raw = await http.get<{ content: string }>(`${API_BASE}/read`, {
       params: { path: fullPath },
     });
+    const res = unwrap<{ content?: string }>(raw);
+    const fileContent = res?.content ?? "";
+
     editingFilePath.value = fullPath;
     isEditorDirty.value = false;
     editorModalOpen.value = true;
 
     await nextTick();
+    await new Promise((resolve) => setTimeout(resolve, 50));
     destroyEditor();
 
     if (editorContainer.value) {
@@ -758,7 +773,7 @@ async function openEditor(record: FileEntry) {
       });
 
       const startState = EditorState.create({
-        doc: res.content ?? "",
+        doc: fileContent,
         extensions: [
           basicSetup,
           oneDark,
@@ -830,11 +845,12 @@ function destroyEditor() {
 async function openMediaPreview(record: FileEntry) {
   const fullPath = getRecordPath(record);
   try {
-    const res = await http.get(`${API_BASE}/download`, {
+    const raw = await http.get(`${API_BASE}/download`, {
       params: { path: fullPath, inline: "1" },
       responseType: "blob",
     });
-    const blob = res instanceof Blob ? res : new Blob([res as any]);
+    const data = unwrap<Blob | BlobPart>(raw);
+    const blob = data instanceof Blob ? data : new Blob([data]);
     closeMediaPreview();
     previewBlobUrl.value = URL.createObjectURL(blob);
     previewTitle.value = record.name;
@@ -857,11 +873,12 @@ function closeMediaPreview() {
 async function handleDownload(record: FileEntry) {
   const fullPath = getRecordPath(record);
   try {
-    const res = await http.get(`${API_BASE}/download`, {
+    const raw = await http.get(`${API_BASE}/download`, {
       params: { path: fullPath },
       responseType: "blob",
     });
-    const blob = res instanceof Blob ? res : new Blob([res as any]);
+    const data = unwrap<Blob | BlobPart>(raw);
+    const blob = data instanceof Blob ? data : new Blob([data]);
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
