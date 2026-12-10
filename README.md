@@ -1,6 +1,18 @@
 # NGINX UI AIO
 
+All-in-One (AIO) management plugin for NGINX UI, providing tools administration directly inside your NGINX UI dashboard.
+
 ## Capability
+
+Upcoming and planned modules to be added to this plugin:
+
+- **File Manager** — Browse server directories, upload/download files, manage permissions, and edit configuration files directly from the UI.
+
+### TODO:
+
+- **Database Manager** — Manage databases, execute queries, and perform backup/restore operations for MySQL/MariaDB, PostgreSQL, and SQLite.
+- **Cron Manager** — Create, edit, enable/disable, and monitor scheduled cron jobs along with execution logs.
+- **Cloudflared Tunnel Manager** — Configure, start/stop, and monitor Cloudflare Tunnels (`cloudflared`) and ingress routes without exposing public ports.
 
 ## Permissions
 
