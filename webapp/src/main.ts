@@ -6,10 +6,18 @@ registerPlugin(
   defineNginxUIPlugin({
     setup(registry) {
       registry.registerRoute({
-        path: "aio/filemanager",
-        name: "File Mangaer",
+        path: "aio",
+        name: "File Manager",
         component: FileManager,
         meta: { title: "File Manager" },
+        children: [
+          {
+            path: "filemanager",
+            name: "File Manager",
+            component: FileManager,
+            meta: { title: "File Manager" },
+          },
+        ],
       });
     },
     teardown() {},
