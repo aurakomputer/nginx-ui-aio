@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    
+    <linearGradient id="aio-grad" x1="70" y1="90" x2="442" y2="422" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    
+    <linearGradient id="server-top" x1="145" y1="120" x2="367" y2="235" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    
+    <linearGradient id="server-dark" x1="145" y1="175" x2="367" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F292E" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+
+  
+  <g stroke="url(#aio-grad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    
+    <polygon points="256,48 436,152 436,360 256,464 76,360 76,152" />
+
+    
+    <polygon points="256,96 394,176 394,336 256,416 118,336 118,176" stroke-width="7" opacity="0.85" />
+
+    
+    <line x1="256" y1="48" x2="256" y2="124" />
+    <line x1="436" y1="152" x2="368" y2="191" />
+    <line x1="436" y1="360" x2="368" y2="321" />
+    <line x1="256" y1="464" x2="256" y2="392" />
+    <line x1="76" y1="360" x2="144" y2="321" />
+    <line x1="76" y1="152" x2="144" y2="191" />
+
+    
+    <line x1="76" y1="256" x2="144" y2="256" />
+    <line x1="436" y1="256" x2="368" y2="256" />
+    <line x1="166" y1="100" x2="195" y2="150" />
+    <line x1="346" y1="100" x2="317" y2="150" />
+    <line x1="166" y1="412" x2="195" y2="362" />
+    <line x1="346" y1="412" x2="317" y2="362" />
+  </g>
+
+  
+  <g fill="url(#aio-grad)">
+    <circle cx="256" cy="48" r="14" />
+    <circle cx="436" cy="152" r="14" />
+    <circle cx="436" cy="360" r="14" />
+    <circle cx="256" cy="464" r="14" />
+    <circle cx="76" cy="360" r="14" />
+    <circle cx="76" cy="152" r="14" />
+
+    <circle cx="76" cy="256" r="12" />
+    <circle cx="436" cy="256" r="12" />
+    <circle cx="166" cy="100" r="12" />
+    <circle cx="346" cy="100" r="12" />
+    <circle cx="166" cy="412" r="12" />
+    <circle cx="346" cy="412" r="12" />
+  </g>
+
+  
+  
+  <g stroke="url(#aio-grad)" stroke-width="7" stroke-linejoin="round">
+    <polygon points="144,302 256,364 256,396 144,334" fill="url(#server-dark)" />
+    <polygon points="368,302 256,364 256,396 368,334" fill="url(#server-dark)" />
+  </g>
+  <circle cx="164" cy="328" r="4" fill="#10B981" />
+  <circle cx="179" cy="336" r="4" fill="#38BDF8" />
+  <line x1="200" y1="348" x2="236" y2="368" stroke="#10B981" stroke-width="5" stroke-linecap="round" />
+  <line x1="316" y1="347" x2="350" y2="328" stroke="#10B981" stroke-width="6" stroke-linecap="round" />
+
+  
+  <g stroke="url(#aio-grad)" stroke-width="7" stroke-linejoin="round">
+    <polygon points="144,242 256,304 256,336 144,274" fill="url(#server-dark)" />
+    <polygon points="368,242 256,304 256,336 368,274" fill="url(#server-dark)" />
+  </g>
+  <circle cx="164" cy="268" r="4" fill="#10B981" />
+  <circle cx="179" cy="276" r="4" fill="#38BDF8" />
+  <line x1="200" y1="288" x2="236" y2="308" stroke="#10B981" stroke-width="5" stroke-linecap="round" />
+  <line x1="316" y1="287" x2="350" y2="268" stroke="#10B981" stroke-width="6" stroke-linecap="round" />
+
+  
+  <g stroke="url(#aio-grad)" stroke-width="7" stroke-linejoin="round">
+    <polygon points="256,122 368,182 256,244 144,182" fill="url(#server-top)" />
+    <polygon points="144,182 256,244 256,276 144,214" fill="url(#server-dark)" />
+    <polygon points="368,182 256,244 256,276 368,214" fill="url(#server-dark)" />
+  </g>
+  <circle cx="164" cy="208" r="4" fill="#10B981" />
+  <circle cx="179" cy="216" r="4" fill="#38BDF8" />
+  <line x1="200" y1="228" x2="236" y2="248" stroke="#10B981" stroke-width="5" stroke-linecap="round" />
+  <line x1="316" y1="227" x2="350" y2="208" stroke="#10B981" stroke-width="6" stroke-linecap="round" />
+</svg>

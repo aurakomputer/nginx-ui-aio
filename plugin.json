@@ -1,6 +1,8 @@
 {
   "id": "io.github.aurakomputer.aio",
   "name": "Nginx UI AIO",
+  "description": "All-in-One server management suite for Nginx UI featuring a sandboxed File Manager with CodeMirror editor, Database Manager, Crontab scheduler, and Cloudflare Tunnel integration.",
+  "icon_path": "webapp/dist/icon.svg",
   "version": "0.1.0",
   "api_version": 1,
   "server": {
