@@ -5,7 +5,5 @@ __pycache__/
 *.pyc
 node_modules/
 # Secret keys stay out of the repository, see nginx-ui plugin key init.
-*.key
-*.signer*
-*.pub
 *.tar.gz*
+/primary.key
